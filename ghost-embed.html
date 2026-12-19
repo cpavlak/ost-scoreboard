@@ -1,0 +1,251 @@
+<!-- ============================================================
+  OST WEEKLY CHALLENGE — Bot vs You scoreboard (Mockup 3 style)
+  Paste this whole block into a Ghost HTML card.
+  Everything is scoped to #ost-weekly-scoreboard / .ost-sb-* classes.
+  Data comes from scoreboard.json (update the DATA_URL below once).
+============================================================= -->
+<div id="ost-weekly-scoreboard" class="ost-sb-loading">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap');
+#ost-weekly-scoreboard{container-type:inline-size;display:block;width:100%;max-width:1100px;margin:0 auto 1.5em;text-align:left;font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;color:#fff;line-height:1.2;-webkit-font-smoothing:antialiased}
+#ost-weekly-scoreboard *,#ost-weekly-scoreboard *::before,#ost-weekly-scoreboard *::after{box-sizing:border-box;margin:0;padding:0;border:0;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;background:none;box-shadow:none;text-shadow:none}
+#ost-weekly-scoreboard .ost-sb-card{border-radius:16px;overflow:hidden;border:1px solid #23262E;background:#111318}
+#ost-weekly-scoreboard .ost-sb-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 26px;background:#0A0B0E;border-bottom:1px solid #23262E}
+#ost-weekly-scoreboard .ost-sb-t1{font-weight:800;font-style:italic;font-size:20px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+#ost-weekly-scoreboard .ost-sb-t1 b{color:#3DDC97;font-weight:800;font-style:italic}
+#ost-weekly-scoreboard .ost-sb-tag{font-weight:600;font-size:13px;letter-spacing:2px;color:#8A9099;text-transform:uppercase;white-space:nowrap}
+#ost-weekly-scoreboard .ost-sb-banner{position:relative;height:220px;display:grid;grid-template-columns:1fr 150px 1fr;overflow:hidden;background:#0A0B0E}
+#ost-weekly-scoreboard .ost-sb-half{position:relative;display:flex;align-items:center;gap:18px;padding:0 54px;min-width:0}
+#ost-weekly-scoreboard .ost-sb-L{background:linear-gradient(110deg,#0E3B2A 0%,#0F5A3B 55%,#12734A 100%)}
+#ost-weekly-scoreboard .ost-sb-R{background:linear-gradient(250deg,#4A1014 0%,#7A1A20 55%,#9A2229 100%);justify-content:flex-end;text-align:right}
+#ost-weekly-scoreboard .ost-sb-L::after,#ost-weekly-scoreboard .ost-sb-R::before{content:"";position:absolute;top:0;bottom:0;width:64px}
+#ost-weekly-scoreboard .ost-sb-L::after{right:-64px;background:#12734A;clip-path:polygon(0 0,0 100%,100% 0)}
+#ost-weekly-scoreboard .ost-sb-R::before{left:-64px;background:#9A2229;clip-path:polygon(100% 0,100% 100%,0 100%)}
+#ost-weekly-scoreboard .ost-sb-mid{position:relative;z-index:2;display:flex;align-items:center;justify-content:center}
+#ost-weekly-scoreboard .ost-sb-mid span{font-weight:800;font-style:italic;font-size:44px;color:#F5C451;letter-spacing:1px}
+#ost-weekly-scoreboard .ost-sb-who{font-weight:800;font-style:italic;font-size:62px;letter-spacing:2px;text-transform:uppercase;line-height:1;white-space:nowrap}
+#ost-weekly-scoreboard .ost-sb-role{font-weight:600;font-size:16px;letter-spacing:3px;text-transform:uppercase;opacity:.75;margin-top:8px;white-space:nowrap}
+#ost-weekly-scoreboard .ost-sb-score{font-weight:900;font-style:italic;font-size:140px;line-height:.9;letter-spacing:-2px;color:#fff}
+#ost-weekly-scoreboard .ost-sb-L .ost-sb-score{margin-left:auto;text-shadow:0 0 30px rgba(61,220,151,.35)}
+#ost-weekly-scoreboard .ost-sb-R .ost-sb-score{margin-right:auto}
+#ost-weekly-scoreboard .ost-sb-pills{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;padding:14px 16px;background:#0A0B0E;border-top:1px solid #23262E;border-bottom:1px solid #23262E}
+#ost-weekly-scoreboard .ost-sb-pill{font-weight:700;font-size:16px;letter-spacing:1.6px;text-transform:uppercase;padding:4px 14px;border-radius:4px;white-space:nowrap}
+#ost-weekly-scoreboard .ost-sb-pill-s{background:#123D2C;color:#5BE8A8;border:1px solid #1E6B4A}
+#ost-weekly-scoreboard .ost-sb-pill-u{background:#3A1417;color:#FF8A8F;border:1px solid #7A2229}
+#ost-weekly-scoreboard .ost-sb-pill-o{background:#3A2E0C;color:#F5C451;border:1px solid #7A6220}
+#ost-weekly-scoreboard .ost-sb-pill-n{background:#1B1E25;color:#B4BAC4;border:1px solid #2E333C}
+#ost-weekly-scoreboard .ost-sb-grid{padding:26px 30px 10px;display:flex;flex-direction:column;gap:10px}
+#ost-weekly-scoreboard .ost-sb-row{display:grid;grid-template-columns:52px repeat(13,minmax(0,1fr));gap:8px;align-items:center}
+#ost-weekly-scoreboard .ost-sb-qn{font-weight:800;font-style:italic;font-size:22px;color:#8A9099;letter-spacing:1px}
+#ost-weekly-scoreboard .ost-sb-c{height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:5px;background:#191C22;position:relative;overflow:hidden;min-width:0}
+#ost-weekly-scoreboard .ost-sb-i{width:26px;height:26px;display:block;flex:none}
+#ost-weekly-scoreboard .ost-sb-i svg{display:block;width:100%;height:100%}
+#ost-weekly-scoreboard .ost-sb-n{font-weight:700;font-size:12px;letter-spacing:1px;color:#6B7380;line-height:1}
+#ost-weekly-scoreboard .ost-sb-w{background:linear-gradient(180deg,#14613F,#0E4730)}
+#ost-weekly-scoreboard .ost-sb-w .ost-sb-i{color:#fff}
+#ost-weekly-scoreboard .ost-sb-w .ost-sb-n{color:#9FE8C6}
+#ost-weekly-scoreboard .ost-sb-l{background:linear-gradient(180deg,#8E2229,#6A181D)}
+#ost-weekly-scoreboard .ost-sb-l .ost-sb-i{color:#fff}
+#ost-weekly-scoreboard .ost-sb-l .ost-sb-n{color:#F3B3B6}
+#ost-weekly-scoreboard .ost-sb-t{background:#2A2D35}
+#ost-weekly-scoreboard .ost-sb-t .ost-sb-n{color:#C9CED6}
+#ost-weekly-scoreboard .ost-sb-dash{font-weight:800;font-size:22px;line-height:26px;color:#C9CED6}
+#ost-weekly-scoreboard .ost-sb-u{background:#16181E;border:1px solid #22252C}
+#ost-weekly-scoreboard .ost-sb-cur{outline:2px solid #F5C451;outline-offset:-2px}
+#ost-weekly-scoreboard .ost-sb-cur .ost-sb-n{color:#F5C451}
+#ost-weekly-scoreboard .ost-sb-c[title]{cursor:help}
+#ost-weekly-scoreboard .ost-sb-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 30px 20px;color:#8A9099;font-weight:600;font-size:14px;letter-spacing:1.5px;text-transform:uppercase}
+#ost-weekly-scoreboard .ost-sb-lg{display:flex;flex-wrap:wrap;gap:10px 22px}
+#ost-weekly-scoreboard .ost-sb-lg span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#ost-weekly-scoreboard .ost-sb-k{width:18px;height:18px;border-radius:3px;display:inline-flex;padding:2px;color:#fff;flex:none}
+#ost-weekly-scoreboard .ost-sb-k svg{display:block;width:100%;height:100%}
+#ost-weekly-scoreboard .ost-sb-k-w{background:#14613F}
+#ost-weekly-scoreboard .ost-sb-k-l{background:#8E2229}
+#ost-weekly-scoreboard .ost-sb-k-t{background:#2A2D35;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#C9CED6}
+#ost-weekly-scoreboard .ost-sb-k-u{background:#16181E;border:1px solid #2A2E36}
+#ost-weekly-scoreboard .ost-sb-k-c{border:2px solid #F5C451}
+#ost-weekly-scoreboard .ost-sb-sum{white-space:nowrap}
+#ost-weekly-scoreboard .ost-sb-msg{display:none;padding:10px 26px;background:#2A2210;color:#F5C451;font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase;text-align:center;border-bottom:1px solid #23262E}
+#ost-weekly-scoreboard.ost-sb-offline .ost-sb-msg{display:block}
+#ost-weekly-scoreboard.ost-sb-loading .ost-sb-card{opacity:.55}
+
+/* Tablet / narrow content column */
+@container (max-width: 860px){
+  #ost-weekly-scoreboard .ost-sb-banner{height:180px;grid-template-columns:1fr 110px 1fr}
+  #ost-weekly-scoreboard .ost-sb-half{padding:0 34px;gap:12px}
+  #ost-weekly-scoreboard .ost-sb-who{font-size:48px}
+  #ost-weekly-scoreboard .ost-sb-role{font-size:13px;letter-spacing:2.4px}
+  #ost-weekly-scoreboard .ost-sb-score{font-size:108px}
+  #ost-weekly-scoreboard .ost-sb-mid span{font-size:36px}
+  #ost-weekly-scoreboard .ost-sb-L::after,#ost-weekly-scoreboard .ost-sb-R::before{width:50px}
+  #ost-weekly-scoreboard .ost-sb-L::after{right:-50px}
+  #ost-weekly-scoreboard .ost-sb-R::before{left:-50px}
+  #ost-weekly-scoreboard .ost-sb-grid{padding:20px 18px 8px;gap:8px}
+  #ost-weekly-scoreboard .ost-sb-row{grid-template-columns:36px repeat(13,minmax(0,1fr));gap:6px}
+  #ost-weekly-scoreboard .ost-sb-c{height:54px}
+  #ost-weekly-scoreboard .ost-sb-foot{padding:14px 18px 18px}
+}
+/* Mobile */
+@container (max-width: 560px){
+  #ost-weekly-scoreboard .ost-sb-card{border-radius:12px}
+  #ost-weekly-scoreboard .ost-sb-top{padding:10px 14px;flex-wrap:wrap;row-gap:2px}
+  #ost-weekly-scoreboard .ost-sb-t1{font-size:15px;letter-spacing:1.2px}
+  #ost-weekly-scoreboard .ost-sb-tag{font-size:11px;letter-spacing:1.2px}
+  #ost-weekly-scoreboard .ost-sb-banner{height:124px;grid-template-columns:1fr 52px 1fr}
+  #ost-weekly-scoreboard .ost-sb-half{padding:0 12px;gap:6px;justify-content:space-between}
+  #ost-weekly-scoreboard .ost-sb-who{font-size:30px;letter-spacing:1px}
+  #ost-weekly-scoreboard .ost-sb-role{font-size:9px;letter-spacing:1.4px;margin-top:4px}
+  #ost-weekly-scoreboard .ost-sb-score{font-size:62px}
+  #ost-weekly-scoreboard .ost-sb-mid span{font-size:22px}
+  #ost-weekly-scoreboard .ost-sb-L::after,#ost-weekly-scoreboard .ost-sb-R::before{width:26px}
+  #ost-weekly-scoreboard .ost-sb-L::after{right:-26px}
+  #ost-weekly-scoreboard .ost-sb-R::before{left:-26px}
+  #ost-weekly-scoreboard .ost-sb-pills{gap:8px;padding:10px 8px}
+  #ost-weekly-scoreboard .ost-sb-pill{font-size:12px;letter-spacing:1px;padding:3px 9px}
+  #ost-weekly-scoreboard .ost-sb-grid{padding:14px 8px 6px;gap:6px}
+  #ost-weekly-scoreboard .ost-sb-row{grid-template-columns:24px repeat(13,minmax(0,1fr));gap:3px}
+  #ost-weekly-scoreboard .ost-sb-qn{font-size:14px}
+  #ost-weekly-scoreboard .ost-sb-c{height:40px;gap:2px;border-radius:4px}
+  #ost-weekly-scoreboard .ost-sb-i{width:15px;height:15px}
+  #ost-weekly-scoreboard .ost-sb-n{font-size:9px;letter-spacing:.3px}
+  #ost-weekly-scoreboard .ost-sb-dash{font-size:15px;line-height:15px}
+  #ost-weekly-scoreboard .ost-sb-foot{padding:12px 12px 14px;font-size:11px;letter-spacing:1px;justify-content:center;flex-direction:column;gap:8px}
+  #ost-weekly-scoreboard .ost-sb-lg{justify-content:center;gap:8px 14px}
+  #ost-weekly-scoreboard .ost-sb-k{width:15px;height:15px}
+  #ost-weekly-scoreboard .ost-sb-msg{padding:8px 12px;font-size:12px}
+}
+</style>
+
+  <div class="ost-sb-card">
+    <div class="ost-sb-top">
+      <div class="ost-sb-t1"><b>OST</b> WEEKLY CHALLENGE · 2027 SEASON</div>
+      <div class="ost-sb-tag" data-sb="updated"></div>
+    </div>
+    <div class="ost-sb-msg" data-sb="msg">Live results unavailable right now · showing the season layout</div>
+    <div class="ost-sb-banner">
+      <div class="ost-sb-half ost-sb-L"><div><div class="ost-sb-who" data-sb="bot_label">Bot</div><div class="ost-sb-role" data-sb="bot_sub">Grok Bot</div></div><div class="ost-sb-score" data-sb="bot_score">0</div></div>
+      <div class="ost-sb-mid"><span>VS</span></div>
+      <div class="ost-sb-half ost-sb-R"><div class="ost-sb-score" data-sb="user_score">0</div><div><div class="ost-sb-who" data-sb="user_label">You</div><div class="ost-sb-role" data-sb="user_sub">OddStockTrader</div></div></div>
+    </div>
+    <div class="ost-sb-pills" data-sb="pills"></div>
+    <div class="ost-sb-grid" data-sb="grid"></div>
+    <div class="ost-sb-foot">
+      <div class="ost-sb-lg">
+        <span><i class="ost-sb-k ost-sb-k-w"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Bot win</span>
+        <span><i class="ost-sb-k ost-sb-k-l"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></i>You win</span>
+        <span><i class="ost-sb-k ost-sb-k-u"></i>Upcoming</span>
+        <span><i class="ost-sb-k ost-sb-k-c"></i>Next up</span>
+      </div>
+      <div class="ost-sb-sum" data-sb="sum">Season starts · 52 weeks left</div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  // ▼▼▼ SET THIS ONCE to the raw GitHub URL of scoreboard.json ▼▼▼
+  const DATA_URL = "https://raw.githubusercontent.com/cpavlak/ost-scoreboard/main/scoreboard.json";
+  // ▲▲▲ Optional local override for testing: add ?sb_data=<url> to the page URL ▲▲▲
+
+  const root = document.getElementById("ost-weekly-scoreboard");
+  if (!root || root.dataset.sbInit) return;
+  root.dataset.sbInit = "1";
+  const $ = (k) => root.querySelector('[data-sb="' + k + '"]');
+  const CHECK = '<svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const CROSS = '<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>';
+  const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pct = (v) => (v == null || isNaN(v)) ? "n/a" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Number(v)).toFixed(1) + "%";
+
+  function fmtDate(iso) {
+    if (!iso) return "";
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+    if (m) return MONTHS[+m[2] - 1] + " " + (+m[3]) + ", " + m[1];
+    const d = new Date(iso);
+    return isNaN(d) ? "" : MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+
+  function render(data, offline) {
+    const weeks = Array.from({ length: 52 }, (_, i) => ({ week: i + 1, winner: null }));
+    (Array.isArray(data.weeks) ? data.weeks : Object.values(data.weeks || {})).forEach((w) => {
+      const n = +w.week; if (n >= 1 && n <= 52) weeks[n - 1] = Object.assign({}, weeks[n - 1], w);
+    });
+    const done = weeks.filter((w) => w.winner === "bot" || w.winner === "user" || w.winner === "tie");
+    const bot = weeks.filter((w) => w.winner === "bot").length;
+    const user = weeks.filter((w) => w.winner === "user").length;
+    const ties = weeks.filter((w) => w.winner === "tie").length;
+    let next = +data.next_week;
+    if (!(next >= 1 && next <= 53)) { const f = weeks.find((w) => !w.winner); next = f ? f.week : 53; }
+    const left = weeks.filter((w) => w.week >= next && !w.winner).length;
+    const owed = Math.max(0, +data.workouts_owed || 0);
+
+    // Streak from most recent completed weeks
+    let streakWho = null, streak = 0;
+    for (let i = done.length - 1; i >= 0; i--) {
+      const w = done[i].winner; if (w === "tie") break;
+      if (streakWho === null) streakWho = w;
+      if (w !== streakWho) break; streak++;
+    }
+
+    const sub = esc(data.subtitle || "OST WEEKLY CHALLENGE");
+    root.querySelector(".ost-sb-t1").innerHTML = "<b>" + esc(sub.split(" ")[0]) + "</b> " + esc(sub.split(" ").slice(1).join(" ")) + " · " + esc(data.season || "2027") + " SEASON";
+    const upd = fmtDate(data.updated_at);
+    $("updated").textContent = offline ? "" : (upd ? "Updated " + upd : "");
+    $("bot_label").textContent = data.bot_label || "Bot";
+    $("bot_sub").textContent = data.bot_sublabel || "Grok Bot";
+    $("user_label").textContent = data.user_label || "You";
+    $("user_sub").textContent = data.user_sublabel || "OddStockTrader";
+    $("bot_score").textContent = bot;
+    $("user_score").textContent = user;
+
+    let pills = "";
+    if (!done.length) pills += '<div class="ost-sb-pill ost-sb-pill-n">Streak · None yet</div>';
+    else if (!streakWho) pills += '<div class="ost-sb-pill ost-sb-pill-n">Streak · Tie</div>';
+    else pills += '<div class="ost-sb-pill ' + (streakWho === "bot" ? "ost-sb-pill-s" : "ost-sb-pill-u") + '">Streak · ' + (streakWho === "bot" ? "Bot" : "You") + " W" + streak + "</div>";
+    pills += '<div class="ost-sb-pill ost-sb-pill-o">Workouts owed · ' + owed + "</div>";
+    pills += next > 52 || left === 0
+      ? '<div class="ost-sb-pill ost-sb-pill-n">Season complete</div>'
+      : '<div class="ost-sb-pill ost-sb-pill-n">Week ' + next + " up next · " + left + " left</div>";
+    $("pills").innerHTML = pills;
+
+    let grid = "";
+    for (let q = 0; q < 4; q++) {
+      grid += '<div class="ost-sb-row"><div class="ost-sb-qn">Q' + (q + 1) + "</div>";
+      for (let j = 0; j < 13; j++) {
+        const w = weeks[q * 13 + j];
+        const res = w.winner === "bot" ? "w" : w.winner === "user" ? "l" : w.winner === "tie" ? "t" : "u";
+        const cur = w.week === next ? " ost-sb-cur" : "";
+        let icon = res === "w" ? '<div class="ost-sb-i">' + CHECK + "</div>" : res === "l" ? '<div class="ost-sb-i">' + CROSS + "</div>" : res === "t" ? '<div class="ost-sb-dash">–</div>' : '<div class="ost-sb-i"></div>';
+        let tip = "W" + w.week + (w.date_range ? " (" + w.date_range + ")" : "");
+        if (res !== "u") tip += ": Bot " + pct(w.bot_pct) + " vs You " + pct(w.user_pct) + (res === "w" ? " · Bot win" : res === "l" ? " · You win" : " · Tie");
+        else tip += w.week === next ? ": Next up" : ": Upcoming";
+        grid += '<div class="ost-sb-c ost-sb-' + res + cur + '" title="' + esc(tip) + '">' + icon + '<div class="ost-sb-n">' + w.week + "</div></div>";
+      }
+      grid += "</div>";
+    }
+    $("grid").innerHTML = grid;
+
+    let sum;
+    if (!done.length) sum = next > 52 ? "Season complete" : "Season starts · " + left + " weeks left";
+    else {
+      const decided = bot + user;
+      const rate = decided ? Math.round((bot / decided) * 100) : 0;
+      const lead = bot > user ? "Bot leads by " + (bot - user) : user > bot ? "You lead by " + (user - bot) : "Tied " + bot + "–" + user;
+      sum = lead + " · Season win rate " + rate + "%" + (ties ? " · " + ties + " tie" + (ties > 1 ? "s" : "") : "");
+    }
+    $("sum").textContent = sum;
+    root.classList.toggle("ost-sb-offline", !!offline);
+    root.classList.remove("ost-sb-loading");
+  }
+
+  const FALLBACK = { season: "2027", subtitle: "OST WEEKLY CHALLENGE", next_week: 1, workouts_owed: 0, weeks: [] };
+  let url = DATA_URL;
+  try { const o = new URLSearchParams(location.search).get("sb_data"); if (o) url = o; } catch (e) {}
+  if (url.indexOf("<GITHUB_USER>") !== -1 && url === DATA_URL) { render(FALLBACK, true); $("msg").textContent = "Scoreboard data source not configured yet"; return; }
+  const bust = url + (url.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now();
+  fetch(bust, { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then((d) => render(d, false))
+    .catch(() => render(FALLBACK, true));
+})();
+</script>
+</div>

@@ -1,0 +1,438 @@
+{
+  "season": "2027",
+  "subtitle": "OST WEEKLY CHALLENGE",
+  "updated_at": "2026-12-19T00:00:00-07:00",
+  "bot_label": "BOT",
+  "bot_sublabel": "GROK BOT",
+  "user_label": "YOU",
+  "user_sublabel": "ODDSTOCKTRADER",
+  "scoring": "Weekly % return; higher weekly % wins the week. A bot win = 5 fitness exercises owed by the user.",
+  "next_week": 1,
+  "workouts_owed": 0,
+  "exercise_template": [
+    "40 Bulgarian split squats (20 per leg, bodyweight)",
+    "60 walking lunges (30 per leg)",
+    "50 push-ups (broken up as needed)",
+    "60-second cumulative dead hang",
+    "2-minute cumulative wall sit + 30 burpees"
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "date_range": "JAN 4\u20138, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 2,
+      "date_range": "JAN 11\u201315, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 3,
+      "date_range": "JAN 18\u201322, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 4,
+      "date_range": "JAN 25\u201329, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 5,
+      "date_range": "FEB 1\u20135, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 6,
+      "date_range": "FEB 8\u201312, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 7,
+      "date_range": "FEB 15\u201319, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 8,
+      "date_range": "FEB 22\u201326, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 9,
+      "date_range": "MAR 1\u20135, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 10,
+      "date_range": "MAR 8\u201312, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 11,
+      "date_range": "MAR 15\u201319, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 12,
+      "date_range": "MAR 22\u201326, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 13,
+      "date_range": "MAR 29\u2013APR 2, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 14,
+      "date_range": "APR 5\u20139, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 15,
+      "date_range": "APR 12\u201316, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 16,
+      "date_range": "APR 19\u201323, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 17,
+      "date_range": "APR 26\u201330, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 18,
+      "date_range": "MAY 3\u20137, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 19,
+      "date_range": "MAY 10\u201314, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 20,
+      "date_range": "MAY 17\u201321, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 21,
+      "date_range": "MAY 24\u201328, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 22,
+      "date_range": "MAY 31\u2013JUN 4, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 23,
+      "date_range": "JUN 7\u201311, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 24,
+      "date_range": "JUN 14\u201318, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 25,
+      "date_range": "JUN 21\u201325, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 26,
+      "date_range": "JUN 28\u2013JUL 2, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 27,
+      "date_range": "JUL 5\u20139, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 28,
+      "date_range": "JUL 12\u201316, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 29,
+      "date_range": "JUL 19\u201323, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 30,
+      "date_range": "JUL 26\u201330, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 31,
+      "date_range": "AUG 2\u20136, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 32,
+      "date_range": "AUG 9\u201313, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 33,
+      "date_range": "AUG 16\u201320, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 34,
+      "date_range": "AUG 23\u201327, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 35,
+      "date_range": "AUG 30\u2013SEP 3, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 36,
+      "date_range": "SEP 6\u201310, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 37,
+      "date_range": "SEP 13\u201317, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 38,
+      "date_range": "SEP 20\u201324, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 39,
+      "date_range": "SEP 27\u2013OCT 1, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 40,
+      "date_range": "OCT 4\u20138, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 41,
+      "date_range": "OCT 11\u201315, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 42,
+      "date_range": "OCT 18\u201322, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 43,
+      "date_range": "OCT 25\u201329, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 44,
+      "date_range": "NOV 1\u20135, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 45,
+      "date_range": "NOV 8\u201312, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 46,
+      "date_range": "NOV 15\u201319, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 47,
+      "date_range": "NOV 22\u201326, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 48,
+      "date_range": "NOV 29\u2013DEC 3, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 49,
+      "date_range": "DEC 6\u201310, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 50,
+      "date_range": "DEC 13\u201317, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 51,
+      "date_range": "DEC 20\u201324, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    },
+    {
+      "week": 52,
+      "date_range": "DEC 27\u201331, 2027",
+      "winner": null,
+      "bot_pct": null,
+      "user_pct": null,
+      "exercises": []
+    }
+  ],
+  "_note": "Initial 2027 season state (0-0, Week 1 up next starting Jan 4-8, 2027)."
+}
