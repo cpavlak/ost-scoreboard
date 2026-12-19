@@ -1,251 +1,355 @@
 <!-- ============================================================
-  OST WEEKLY CHALLENGE — Bot vs You scoreboard (Mockup 3 style)
-  Paste this whole block into a Ghost HTML card.
+  OST WEEKLY CHALLENGE — Grok Bot vs OddStock scoreboard
+  Design: Option 4 "Fox Sports Championship Ribbon" (approved Dec 19, 2026)
+  Paste this whole block into a Ghost HTML card (or the page's Code injection footer).
   Everything is scoped to #ost-weekly-scoreboard / .ost-sb-* classes.
-  Data comes from scoreboard.json (update the DATA_URL below once).
+  Data comes from scoreboard.json on GitHub (DATA_URL below).
 ============================================================= -->
-<div id="ost-weekly-scoreboard" class="ost-sb-loading">
+<section id="ost-weekly-scoreboard" class="ost-sb-loading" aria-label="OST Weekly Challenge scoreboard">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap');
-#ost-weekly-scoreboard{container-type:inline-size;display:block;width:100%;max-width:1100px;margin:0 auto 1.5em;text-align:left;font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;color:#fff;line-height:1.2;-webkit-font-smoothing:antialiased}
-#ost-weekly-scoreboard *,#ost-weekly-scoreboard *::before,#ost-weekly-scoreboard *::after{box-sizing:border-box;margin:0;padding:0;border:0;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;background:none;box-shadow:none;text-shadow:none}
-#ost-weekly-scoreboard .ost-sb-card{border-radius:16px;overflow:hidden;border:1px solid #23262E;background:#111318}
-#ost-weekly-scoreboard .ost-sb-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 26px;background:#0A0B0E;border-bottom:1px solid #23262E}
-#ost-weekly-scoreboard .ost-sb-t1{font-weight:800;font-style:italic;font-size:20px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
-#ost-weekly-scoreboard .ost-sb-t1 b{color:#3DDC97;font-weight:800;font-style:italic}
-#ost-weekly-scoreboard .ost-sb-tag{font-weight:600;font-size:13px;letter-spacing:2px;color:#8A9099;text-transform:uppercase;white-space:nowrap}
-#ost-weekly-scoreboard .ost-sb-banner{position:relative;height:220px;display:grid;grid-template-columns:1fr 150px 1fr;overflow:hidden;background:#0A0B0E}
-#ost-weekly-scoreboard .ost-sb-half{position:relative;display:flex;align-items:center;gap:18px;padding:0 54px;min-width:0}
-#ost-weekly-scoreboard .ost-sb-L{background:linear-gradient(110deg,#0E3B2A 0%,#0F5A3B 55%,#12734A 100%)}
-#ost-weekly-scoreboard .ost-sb-R{background:linear-gradient(250deg,#4A1014 0%,#7A1A20 55%,#9A2229 100%);justify-content:flex-end;text-align:right}
-#ost-weekly-scoreboard .ost-sb-L::after,#ost-weekly-scoreboard .ost-sb-R::before{content:"";position:absolute;top:0;bottom:0;width:64px}
-#ost-weekly-scoreboard .ost-sb-L::after{right:-64px;background:#12734A;clip-path:polygon(0 0,0 100%,100% 0)}
-#ost-weekly-scoreboard .ost-sb-R::before{left:-64px;background:#9A2229;clip-path:polygon(100% 0,100% 100%,0 100%)}
-#ost-weekly-scoreboard .ost-sb-mid{position:relative;z-index:2;display:flex;align-items:center;justify-content:center}
-#ost-weekly-scoreboard .ost-sb-mid span{font-weight:800;font-style:italic;font-size:44px;color:#F5C451;letter-spacing:1px}
-#ost-weekly-scoreboard .ost-sb-who{font-weight:800;font-style:italic;font-size:62px;letter-spacing:2px;text-transform:uppercase;line-height:1;white-space:nowrap}
-#ost-weekly-scoreboard .ost-sb-role{font-weight:600;font-size:16px;letter-spacing:3px;text-transform:uppercase;opacity:.75;margin-top:8px;white-space:nowrap}
-#ost-weekly-scoreboard .ost-sb-score{font-weight:900;font-style:italic;font-size:140px;line-height:.9;letter-spacing:-2px;color:#fff}
-#ost-weekly-scoreboard .ost-sb-L .ost-sb-score{margin-left:auto;text-shadow:0 0 30px rgba(61,220,151,.35)}
-#ost-weekly-scoreboard .ost-sb-R .ost-sb-score{margin-right:auto}
-#ost-weekly-scoreboard .ost-sb-pills{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;padding:14px 16px;background:#0A0B0E;border-top:1px solid #23262E;border-bottom:1px solid #23262E}
-#ost-weekly-scoreboard .ost-sb-pill{font-weight:700;font-size:16px;letter-spacing:1.6px;text-transform:uppercase;padding:4px 14px;border-radius:4px;white-space:nowrap}
-#ost-weekly-scoreboard .ost-sb-pill-s{background:#123D2C;color:#5BE8A8;border:1px solid #1E6B4A}
-#ost-weekly-scoreboard .ost-sb-pill-u{background:#3A1417;color:#FF8A8F;border:1px solid #7A2229}
-#ost-weekly-scoreboard .ost-sb-pill-o{background:#3A2E0C;color:#F5C451;border:1px solid #7A6220}
-#ost-weekly-scoreboard .ost-sb-pill-n{background:#1B1E25;color:#B4BAC4;border:1px solid #2E333C}
-#ost-weekly-scoreboard .ost-sb-grid{padding:26px 30px 10px;display:flex;flex-direction:column;gap:10px}
-#ost-weekly-scoreboard .ost-sb-row{display:grid;grid-template-columns:52px repeat(13,minmax(0,1fr));gap:8px;align-items:center}
-#ost-weekly-scoreboard .ost-sb-qn{font-weight:800;font-style:italic;font-size:22px;color:#8A9099;letter-spacing:1px}
-#ost-weekly-scoreboard .ost-sb-c{height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:5px;background:#191C22;position:relative;overflow:hidden;min-width:0}
-#ost-weekly-scoreboard .ost-sb-i{width:26px;height:26px;display:block;flex:none}
-#ost-weekly-scoreboard .ost-sb-i svg{display:block;width:100%;height:100%}
-#ost-weekly-scoreboard .ost-sb-n{font-weight:700;font-size:12px;letter-spacing:1px;color:#6B7380;line-height:1}
-#ost-weekly-scoreboard .ost-sb-w{background:linear-gradient(180deg,#14613F,#0E4730)}
-#ost-weekly-scoreboard .ost-sb-w .ost-sb-i{color:#fff}
-#ost-weekly-scoreboard .ost-sb-w .ost-sb-n{color:#9FE8C6}
-#ost-weekly-scoreboard .ost-sb-l{background:linear-gradient(180deg,#8E2229,#6A181D)}
-#ost-weekly-scoreboard .ost-sb-l .ost-sb-i{color:#fff}
-#ost-weekly-scoreboard .ost-sb-l .ost-sb-n{color:#F3B3B6}
-#ost-weekly-scoreboard .ost-sb-t{background:#2A2D35}
-#ost-weekly-scoreboard .ost-sb-t .ost-sb-n{color:#C9CED6}
-#ost-weekly-scoreboard .ost-sb-dash{font-weight:800;font-size:22px;line-height:26px;color:#C9CED6}
-#ost-weekly-scoreboard .ost-sb-u{background:#16181E;border:1px solid #22252C}
-#ost-weekly-scoreboard .ost-sb-cur{outline:2px solid #F5C451;outline-offset:-2px}
-#ost-weekly-scoreboard .ost-sb-cur .ost-sb-n{color:#F5C451}
-#ost-weekly-scoreboard .ost-sb-c[title]{cursor:help}
-#ost-weekly-scoreboard .ost-sb-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 30px 20px;color:#8A9099;font-weight:600;font-size:14px;letter-spacing:1.5px;text-transform:uppercase}
-#ost-weekly-scoreboard .ost-sb-lg{display:flex;flex-wrap:wrap;gap:10px 22px}
-#ost-weekly-scoreboard .ost-sb-lg span{display:flex;align-items:center;gap:8px;white-space:nowrap}
-#ost-weekly-scoreboard .ost-sb-k{width:18px;height:18px;border-radius:3px;display:inline-flex;padding:2px;color:#fff;flex:none}
-#ost-weekly-scoreboard .ost-sb-k svg{display:block;width:100%;height:100%}
-#ost-weekly-scoreboard .ost-sb-k-w{background:#14613F}
-#ost-weekly-scoreboard .ost-sb-k-l{background:#8E2229}
-#ost-weekly-scoreboard .ost-sb-k-t{background:#2A2D35;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#C9CED6}
-#ost-weekly-scoreboard .ost-sb-k-u{background:#16181E;border:1px solid #2A2E36}
-#ost-weekly-scoreboard .ost-sb-k-c{border:2px solid #F5C451}
-#ost-weekly-scoreboard .ost-sb-sum{white-space:nowrap}
-#ost-weekly-scoreboard .ost-sb-msg{display:none;padding:10px 26px;background:#2A2210;color:#F5C451;font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase;text-align:center;border-bottom:1px solid #23262E}
-#ost-weekly-scoreboard.ost-sb-offline .ost-sb-msg{display:block}
-#ost-weekly-scoreboard.ost-sb-loading .ost-sb-card{opacity:.55}
+#ost-weekly-scoreboard{container-type:inline-size;display:block;width:100%;max-width:1120px;margin:0 auto 1.5em;text-align:left;font-family:'Oswald','Arial Narrow',Arial,sans-serif;color:#fff;line-height:1.2;-webkit-font-smoothing:antialiased;cursor:default}
+#ost-weekly-scoreboard *,#ost-weekly-scoreboard *::before,#ost-weekly-scoreboard *::after{box-sizing:border-box;margin:0;padding:0;border:0;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;background:none;box-shadow:none;text-shadow:none;cursor:default}
+#ost-weekly-scoreboard svg{display:block}
+#ost-weekly-scoreboard .ost-sb-vs text{font-family:'Anton','Oswald','Arial Narrow',Impact,sans-serif;font-size:52px}
+#ost-weekly-scoreboard .ost-sb-card{position:relative;border-radius:8px;overflow:hidden;background:#0e1014;box-shadow:0 30px 60px rgba(0,0,0,.75),0 0 0 2px #2a2e36,inset 0 1px 0 rgba(255,255,255,.1)}
 
-/* Tablet / narrow content column */
-@container (max-width: 860px){
-  #ost-weekly-scoreboard .ost-sb-banner{height:180px;grid-template-columns:1fr 110px 1fr}
-  #ost-weekly-scoreboard .ost-sb-half{padding:0 34px;gap:12px}
-  #ost-weekly-scoreboard .ost-sb-who{font-size:48px}
-  #ost-weekly-scoreboard .ost-sb-role{font-size:13px;letter-spacing:2.4px}
-  #ost-weekly-scoreboard .ost-sb-score{font-size:108px}
-  #ost-weekly-scoreboard .ost-sb-mid span{font-size:36px}
-  #ost-weekly-scoreboard .ost-sb-L::after,#ost-weekly-scoreboard .ost-sb-R::before{width:50px}
-  #ost-weekly-scoreboard .ost-sb-L::after{right:-50px}
-  #ost-weekly-scoreboard .ost-sb-R::before{left:-50px}
-  #ost-weekly-scoreboard .ost-sb-grid{padding:20px 18px 8px;gap:8px}
-  #ost-weekly-scoreboard .ost-sb-row{grid-template-columns:36px repeat(13,minmax(0,1fr));gap:6px}
-  #ost-weekly-scoreboard .ost-sb-c{height:54px}
-  #ost-weekly-scoreboard .ost-sb-foot{padding:14px 18px 18px}
+/* ---------- header ---------- */
+#ost-weekly-scoreboard .ost-sb-hd{position:relative;height:58px;display:flex;align-items:stretch;background:linear-gradient(180deg,#1b1f26,#0d0f13);box-shadow:0 4px 10px rgba(0,0,0,.6);z-index:5}
+#ost-weekly-scoreboard .ost-sb-flag{display:flex;align-items:center;padding:0 44px 0 30px;background:linear-gradient(180deg,#f6e3a1,#d3a94c 55%,#9a7326);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);font-family:'Anton','Oswald','Arial Narrow',Impact,sans-serif;font-size:28px;letter-spacing:2px;color:#1c1404;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+#ost-weekly-scoreboard .ost-sb-ht{display:flex;align-items:center;padding-left:22px;font-weight:600;font-size:22px;letter-spacing:4px;color:#eef0f4;text-shadow:0 2px 0 #000;white-space:nowrap}
+#ost-weekly-scoreboard .ost-sb-hr{margin-left:auto;display:flex;align-items:center;padding:0 30px 0 46px;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%);background:linear-gradient(180deg,#2c313a,#171a20);font-weight:600;font-size:17px;letter-spacing:3px;color:#bfc5cf;white-space:nowrap}
+
+/* ---------- hero / matchup banner ---------- */
+#ost-weekly-scoreboard .ost-sb-hero{position:relative;height:300px;overflow:hidden;background:#0b0d11}
+#ost-weekly-scoreboard .ost-sb-base{position:absolute;inset:0;background:linear-gradient(90deg,#0f7a4f 0%,#0c5f3e 30%,#08301f 47%,#07080b 50%,#330a0d 53%,#6e151b 70%,#8e1d24 100%)}
+#ost-weekly-scoreboard .ost-sb-rib{position:absolute;top:-40px;bottom:-40px;transform:skewX(-18deg)}
+#ost-weekly-scoreboard .ost-sb-ribL{left:-5.4%;width:46.5%;background:linear-gradient(180deg,#27a56e 0%,#138454 40%,#0a5a38 100%);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.35),14px 0 26px rgba(0,0,0,.65)}
+#ost-weekly-scoreboard .ost-sb-ribL2{left:42%;width:4.1%;background:linear-gradient(180deg,#fff1bd,#e0b95c 45%,#8e6a20 60%,#f0d58a);box-shadow:10px 0 20px rgba(0,0,0,.6)}
+#ost-weekly-scoreboard .ost-sb-ribR{right:-5.4%;width:46.5%;background:linear-gradient(180deg,#d8454d 0%,#ad262e 40%,#741419 100%);box-shadow:inset 0 3px 0 rgba(255,255,255,.3),inset 0 -4px 0 rgba(0,0,0,.35),-14px 0 26px rgba(0,0,0,.65)}
+#ost-weekly-scoreboard .ost-sb-ribR2{right:42%;width:4.1%;background:linear-gradient(180deg,#fff1bd,#e0b95c 45%,#8e6a20 60%,#f0d58a);box-shadow:-10px 0 20px rgba(0,0,0,.6)}
+#ost-weekly-scoreboard .ost-sb-sheen{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 35%,transparent 70%,rgba(0,0,0,.35));pointer-events:none}
+#ost-weekly-scoreboard .ost-sb-side{position:absolute;top:0;bottom:0;z-index:3;display:flex;flex-direction:column;justify-content:center}
+#ost-weekly-scoreboard .ost-sb-sL{left:3.6%}
+#ost-weekly-scoreboard .ost-sb-sR{right:3.6%;align-items:flex-end;text-align:right}
+#ost-weekly-scoreboard .ost-sb-nm{font-family:'Anton','Oswald','Arial Narrow',Impact,sans-serif;font-size:54px;letter-spacing:2px;line-height:.95;color:#fff;text-transform:uppercase;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.45),0 8px 14px rgba(0,0,0,.55)}
+#ost-weekly-scoreboard .ost-sb-rlw{margin-top:10px}
+#ost-weekly-scoreboard .ost-sb-rl{display:inline-block;font-weight:600;font-size:16px;letter-spacing:4px;padding:3px 12px;background:rgba(0,0,0,.35);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);text-transform:uppercase}
+#ost-weekly-scoreboard .ost-sb-blk{position:absolute;top:50%;z-index:4;width:116px;height:156px;margin-top:-78px;display:flex;align-items:center;justify-content:center;transform:skewX(-18deg);border-radius:6px;background:linear-gradient(180deg,#2b3039 0%,#14171c 50%,#0b0d10 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.7),0 14px 24px rgba(0,0,0,.7),0 0 0 3px #0a0b0e,0 0 0 5px rgba(255,255,255,.12)}
+#ost-weekly-scoreboard .ost-sb-blk .ost-sb-sc{transform:skewX(18deg);font-family:'Anton','Oswald','Arial Narrow',Impact,sans-serif;font-size:104px;line-height:1;background:linear-gradient(180deg,#fff,#e9ecf0 50%,#aeb5bf 53%,#f6f7f9);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 2px rgba(0,0,0,.7))}
+#ost-weekly-scoreboard .ost-sb-blkL{left:27.5%}
+#ost-weekly-scoreboard .ost-sb-blkR{right:28.4%}
+#ost-weekly-scoreboard .ost-sb-vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;width:132px;height:150px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.8))}
+
+/* ---------- status strip ---------- */
+#ost-weekly-scoreboard .ost-sb-st{position:relative;min-height:62px;display:flex;align-items:center;justify-content:center;gap:26px;padding:8px 48px;background:linear-gradient(180deg,#23272e,#14171c 60%,#0f1115);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.7);z-index:5}
+#ost-weekly-scoreboard .ost-sb-rv{position:absolute;top:50%;margin-top:-5px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa1ab 50%,#3c4048);box-shadow:0 1px 2px rgba(0,0,0,.8)}
+#ost-weekly-scoreboard .ost-sb-rvL{left:22px}
+#ost-weekly-scoreboard .ost-sb-rvR{right:22px}
+#ost-weekly-scoreboard .ost-sb-sp{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:2.5px;text-transform:uppercase;color:#d3d8e0;text-shadow:0 1px 0 #000;white-space:nowrap}
+#ost-weekly-scoreboard .ost-sb-sp b{font-weight:700;padding:2px 12px;border-radius:3px;color:#1c1404;background:linear-gradient(180deg,#f6e3a1,#c99f43);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 3px rgba(0,0,0,.5)}
+#ost-weekly-scoreboard .ost-sb-dia{font-style:normal;color:#6b7280}
+
+/* ---------- season tracker ---------- */
+#ost-weekly-scoreboard .ost-sb-season{padding:22px 28px 24px;background:linear-gradient(180deg,#111419,#0c0e12)}
+#ost-weekly-scoreboard .ost-sb-sh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+#ost-weekly-scoreboard .ost-sb-sht{font-family:'Anton','Oswald','Arial Narrow',Impact,sans-serif;font-size:22px;letter-spacing:3px;color:#eef0f4;white-space:nowrap}
+#ost-weekly-scoreboard .ost-sb-shs{font-weight:600;font-size:14px;letter-spacing:2.5px;color:#7f8794;text-transform:uppercase;text-align:right}
+#ost-weekly-scoreboard .ost-sb-g{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px}
+#ost-weekly-scoreboard .ost-sb-q{position:relative;padding:12px;border-radius:6px;background:linear-gradient(180deg,#171a20,#101318);box-shadow:inset 0 2px 5px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.06),0 1px 0 rgba(255,255,255,.05)}
+#ost-weekly-scoreboard .ost-sb-qh{display:flex;align-items:center;gap:10px;margin:-12px -12px 10px;height:34px;padding:0 14px;background:linear-gradient(180deg,#2b3039,#1b1f25);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+#ost-weekly-scoreboard .ost-sb-qh b{font-family:'Anton','Oswald','Arial Narrow',Impact,sans-serif;font-weight:400;font-size:18px;letter-spacing:2px;color:#e6c877}
+#ost-weekly-scoreboard .ost-sb-qh span{font-weight:600;font-size:13px;letter-spacing:2px;color:#8b93a0}
+#ost-weekly-scoreboard .ost-sb-qr{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px}
+#ost-weekly-scoreboard .ost-sb-c{position:relative;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:skewX(-12deg);border-radius:3px;cursor:default;transition:filter .15s ease}
+#ost-weekly-scoreboard .ost-sb-c:hover{filter:brightness(1.25)}
+#ost-weekly-scoreboard .ost-sb-c > *{transform:skewX(12deg)}
+#ost-weekly-scoreboard .ost-sb-c svg{width:24px;height:24px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+#ost-weekly-scoreboard .ost-sb-up{background:linear-gradient(180deg,#22262e,#16191e);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.6)}
+#ost-weekly-scoreboard .ost-sb-up .ost-sb-n{font-weight:600;font-size:18px;color:#666d79}
+#ost-weekly-scoreboard .ost-sb-nx{background:linear-gradient(180deg,#f6e3a1,#d3a94c 55%,#9a7326);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 14px rgba(226,188,96,.45)}
+#ost-weekly-scoreboard .ost-sb-nx .ost-sb-n{font-family:'Anton','Oswald','Arial Narrow',Impact,sans-serif;font-size:22px;color:#1c1404;margin-top:8px}
+#ost-weekly-scoreboard .ost-sb-nxk{position:absolute;top:4px;font-weight:700;font-size:8px;letter-spacing:1px;color:#3a2a08}
+#ost-weekly-scoreboard .ost-sb-bw{background:linear-gradient(180deg,#27a56e 0%,#138454 45%,#0a5a38 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.45);color:#fff}
+#ost-weekly-scoreboard .ost-sb-bw .ost-sb-n,#ost-weekly-scoreboard .ost-sb-uw .ost-sb-n{position:absolute;left:5px;bottom:2px;font-weight:700;font-size:9px;color:rgba(255,255,255,.8)}
+#ost-weekly-scoreboard .ost-sb-uw{background:linear-gradient(180deg,#d8454d 0%,#ad262e 45%,#741419 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.45);color:#fff}
+#ost-weekly-scoreboard .ost-sb-tw{background:linear-gradient(180deg,#4a505b,#2a2e36);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.5);color:#fff}
+#ost-weekly-scoreboard .ost-sb-tw .ost-sb-dash{font-family:'Anton','Oswald',sans-serif;font-size:24px;line-height:1}
+
+/* ---------- footer / legend ---------- */
+#ost-weekly-scoreboard .ost-sb-ft{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+#ost-weekly-scoreboard .ost-sb-lg{display:flex;gap:22px;flex-wrap:wrap}
+#ost-weekly-scoreboard .ost-sb-li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;letter-spacing:1px;color:#9aa1ad;text-transform:uppercase}
+#ost-weekly-scoreboard .ost-sb-sw{width:26px;height:18px;transform:skewX(-12deg);border-radius:2px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+#ost-weekly-scoreboard .ost-sb-sw svg{width:12px;height:12px;transform:skewX(12deg)}
+#ost-weekly-scoreboard .ost-sb-swbw{background:linear-gradient(180deg,#27a56e,#0a5a38)}
+#ost-weekly-scoreboard .ost-sb-swyw{background:linear-gradient(180deg,#d8454d,#741419)}
+#ost-weekly-scoreboard .ost-sb-swuw{background:#22262e}
+#ost-weekly-scoreboard .ost-sb-swnw{background:linear-gradient(180deg,#f6e3a1,#9a7326)}
+#ost-weekly-scoreboard .ost-sb-note{font-weight:600;font-size:14px;letter-spacing:2px;color:#7f8794;text-transform:uppercase;white-space:nowrap}
+
+/* ---------- tablet: proportional scale of the desktop layout ---------- */
+@container (max-width: 899px){
+  #ost-weekly-scoreboard .ost-sb-hd{height:5.2cqw}
+  #ost-weekly-scoreboard .ost-sb-flag{padding:0 3.9cqw 0 2.7cqw;clip-path:polygon(0 0,100% 0,calc(100% - 2cqw) 100%,0 100%);font-size:2.5cqw}
+  #ost-weekly-scoreboard .ost-sb-ht{padding-left:2cqw;font-size:1.97cqw;letter-spacing:.36cqw}
+  #ost-weekly-scoreboard .ost-sb-hr{padding:0 2.7cqw 0 4.1cqw;clip-path:polygon(2cqw 0,100% 0,100% 100%,0 100%);font-size:1.52cqw;letter-spacing:.27cqw}
+  #ost-weekly-scoreboard .ost-sb-hero{height:26.8cqw}
+  #ost-weekly-scoreboard .ost-sb-nm{font-size:4.82cqw;letter-spacing:.18cqw}
+  #ost-weekly-scoreboard .ost-sb-rlw{margin-top:.9cqw}
+  #ost-weekly-scoreboard .ost-sb-rl{font-size:1.43cqw;letter-spacing:.36cqw;padding:.27cqw 1.07cqw}
+  #ost-weekly-scoreboard .ost-sb-blk{width:10.36cqw;height:13.93cqw;margin-top:-6.96cqw;border-radius:.54cqw}
+  #ost-weekly-scoreboard .ost-sb-blk .ost-sb-sc{font-size:9.29cqw}
+  #ost-weekly-scoreboard .ost-sb-vs{width:11.79cqw;height:13.39cqw}
+  #ost-weekly-scoreboard .ost-sb-st{min-height:5.54cqw;gap:2.32cqw;padding:.7cqw 4.3cqw}
+  #ost-weekly-scoreboard .ost-sb-sp{font-size:1.61cqw;letter-spacing:.22cqw;gap:.9cqw}
+  #ost-weekly-scoreboard .ost-sb-sp b{padding:.18cqw 1.07cqw}
+  #ost-weekly-scoreboard .ost-sb-rv{width:.9cqw;height:.9cqw;margin-top:-.45cqw}
+  #ost-weekly-scoreboard .ost-sb-rvL{left:2cqw}#ost-weekly-scoreboard .ost-sb-rvR{right:2cqw}
+  #ost-weekly-scoreboard .ost-sb-season{padding:2cqw 2.5cqw 2.1cqw}
+  #ost-weekly-scoreboard .ost-sb-sh{margin-bottom:1.43cqw}
+  #ost-weekly-scoreboard .ost-sb-sht{font-size:1.97cqw;letter-spacing:.27cqw}
+  #ost-weekly-scoreboard .ost-sb-shs{font-size:1.25cqw;letter-spacing:.22cqw}
+  #ost-weekly-scoreboard .ost-sb-g{gap:1.43cqw 1.97cqw}
+  #ost-weekly-scoreboard .ost-sb-q{padding:1.07cqw}
+  #ost-weekly-scoreboard .ost-sb-qh{margin:-1.07cqw -1.07cqw .9cqw;height:3.04cqw;padding:0 1.25cqw}
+  #ost-weekly-scoreboard .ost-sb-qh b{font-size:1.61cqw}
+  #ost-weekly-scoreboard .ost-sb-qh span{font-size:1.16cqw}
+  #ost-weekly-scoreboard .ost-sb-qr{gap:.45cqw}
+  #ost-weekly-scoreboard .ost-sb-c{height:4.82cqw}
+  #ost-weekly-scoreboard .ost-sb-up .ost-sb-n{font-size:1.61cqw}
+  #ost-weekly-scoreboard .ost-sb-nx .ost-sb-n{font-size:1.97cqw;margin-top:.7cqw}
+  #ost-weekly-scoreboard .ost-sb-nxk{font-size:.72cqw;top:.36cqw}
+  #ost-weekly-scoreboard .ost-sb-c svg{width:2.15cqw;height:2.15cqw}
+  #ost-weekly-scoreboard .ost-sb-bw .ost-sb-n,#ost-weekly-scoreboard .ost-sb-uw .ost-sb-n{font-size:.8cqw}
+  #ost-weekly-scoreboard .ost-sb-ft{margin-top:1.6cqw}
+  #ost-weekly-scoreboard .ost-sb-lg{gap:1.97cqw}
+  #ost-weekly-scoreboard .ost-sb-li{font-size:1.25cqw;gap:.7cqw}
+  #ost-weekly-scoreboard .ost-sb-sw{width:2.32cqw;height:1.61cqw}
+  #ost-weekly-scoreboard .ost-sb-sw svg{width:1.07cqw;height:1.07cqw}
+  #ost-weekly-scoreboard .ost-sb-note{font-size:1.25cqw;letter-spacing:.18cqw}
 }
-/* Mobile */
-@container (max-width: 560px){
-  #ost-weekly-scoreboard .ost-sb-card{border-radius:12px}
-  #ost-weekly-scoreboard .ost-sb-top{padding:10px 14px;flex-wrap:wrap;row-gap:2px}
-  #ost-weekly-scoreboard .ost-sb-t1{font-size:15px;letter-spacing:1.2px}
-  #ost-weekly-scoreboard .ost-sb-tag{font-size:11px;letter-spacing:1.2px}
-  #ost-weekly-scoreboard .ost-sb-banner{height:124px;grid-template-columns:1fr 52px 1fr}
-  #ost-weekly-scoreboard .ost-sb-half{padding:0 12px;gap:6px;justify-content:space-between}
-  #ost-weekly-scoreboard .ost-sb-who{font-size:30px;letter-spacing:1px}
-  #ost-weekly-scoreboard .ost-sb-role{font-size:9px;letter-spacing:1.4px;margin-top:4px}
-  #ost-weekly-scoreboard .ost-sb-score{font-size:62px}
-  #ost-weekly-scoreboard .ost-sb-mid span{font-size:22px}
-  #ost-weekly-scoreboard .ost-sb-L::after,#ost-weekly-scoreboard .ost-sb-R::before{width:26px}
-  #ost-weekly-scoreboard .ost-sb-L::after{right:-26px}
-  #ost-weekly-scoreboard .ost-sb-R::before{left:-26px}
-  #ost-weekly-scoreboard .ost-sb-pills{gap:8px;padding:10px 8px}
-  #ost-weekly-scoreboard .ost-sb-pill{font-size:12px;letter-spacing:1px;padding:3px 9px}
-  #ost-weekly-scoreboard .ost-sb-grid{padding:14px 8px 6px;gap:6px}
-  #ost-weekly-scoreboard .ost-sb-row{grid-template-columns:24px repeat(13,minmax(0,1fr));gap:3px}
-  #ost-weekly-scoreboard .ost-sb-qn{font-size:14px}
-  #ost-weekly-scoreboard .ost-sb-c{height:40px;gap:2px;border-radius:4px}
-  #ost-weekly-scoreboard .ost-sb-i{width:15px;height:15px}
-  #ost-weekly-scoreboard .ost-sb-n{font-size:9px;letter-spacing:.3px}
-  #ost-weekly-scoreboard .ost-sb-dash{font-size:15px;line-height:15px}
-  #ost-weekly-scoreboard .ost-sb-foot{padding:12px 12px 14px;font-size:11px;letter-spacing:1px;justify-content:center;flex-direction:column;gap:8px}
-  #ost-weekly-scoreboard .ost-sb-lg{justify-content:center;gap:8px 14px}
-  #ost-weekly-scoreboard .ost-sb-k{width:15px;height:15px}
-  #ost-weekly-scoreboard .ost-sb-msg{padding:8px 12px;font-size:12px}
+
+/* ---------- mobile: stacked, readable ---------- */
+@container (max-width: 639px){
+  #ost-weekly-scoreboard .ost-sb-card{border-radius:7px}
+  #ost-weekly-scoreboard .ost-sb-hd{height:44px}
+  #ost-weekly-scoreboard .ost-sb-flag{padding:0 26px 0 16px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);font-size:20px;letter-spacing:1.5px}
+  #ost-weekly-scoreboard .ost-sb-ht{padding-left:12px;font-size:14px;letter-spacing:1.6px}
+  #ost-weekly-scoreboard .ost-sb-ht .ost-sb-hs{display:none}
+  #ost-weekly-scoreboard .ost-sb-hr{display:none}
+
+  #ost-weekly-scoreboard .ost-sb-hero{height:236px}
+  #ost-weekly-scoreboard .ost-sb-ribL{left:-8%;width:47%}
+  #ost-weekly-scoreboard .ost-sb-ribL2{left:40.5%;width:4.6%}
+  #ost-weekly-scoreboard .ost-sb-ribR{right:-8%;width:47%}
+  #ost-weekly-scoreboard .ost-sb-ribR2{right:40.5%;width:4.6%}
+  #ost-weekly-scoreboard .ost-sb-side{top:14px;bottom:auto;justify-content:flex-start}
+  #ost-weekly-scoreboard .ost-sb-sL{left:16px}
+  #ost-weekly-scoreboard .ost-sb-sR{right:16px}
+  #ost-weekly-scoreboard .ost-sb-nm{font-size:30px;letter-spacing:1px}
+  #ost-weekly-scoreboard .ost-sb-rlw{margin-top:6px}
+  #ost-weekly-scoreboard .ost-sb-rl{font-size:11px;letter-spacing:2.5px;padding:2px 8px}
+  #ost-weekly-scoreboard .ost-sb-blk{top:auto;bottom:18px;margin-top:0;width:74px;height:100px;border-radius:5px}
+  #ost-weekly-scoreboard .ost-sb-blk .ost-sb-sc{font-size:66px}
+  #ost-weekly-scoreboard .ost-sb-blkL{left:9%}
+  #ost-weekly-scoreboard .ost-sb-blkR{right:9%}
+  #ost-weekly-scoreboard .ost-sb-vs{top:auto;bottom:26px;transform:translateX(-50%);width:84px;height:96px}
+
+  #ost-weekly-scoreboard .ost-sb-st{min-height:0;flex-wrap:wrap;gap:6px 14px;padding:10px 30px}
+  #ost-weekly-scoreboard .ost-sb-sp{font-size:13px;letter-spacing:1.6px;gap:7px}
+  #ost-weekly-scoreboard .ost-sb-sp b{padding:1px 8px}
+  #ost-weekly-scoreboard .ost-sb-rv{width:7px;height:7px;margin-top:-3.5px}
+  #ost-weekly-scoreboard .ost-sb-rvL{left:11px}#ost-weekly-scoreboard .ost-sb-rvR{right:11px}
+
+  #ost-weekly-scoreboard .ost-sb-season{padding:16px 12px 16px}
+  #ost-weekly-scoreboard .ost-sb-sh{margin-bottom:12px;flex-wrap:wrap;gap:4px 12px}
+  #ost-weekly-scoreboard .ost-sb-sht{font-size:18px;letter-spacing:2px}
+  #ost-weekly-scoreboard .ost-sb-shs{font-size:11px;letter-spacing:1.5px}
+  #ost-weekly-scoreboard .ost-sb-g{grid-template-columns:1fr;gap:14px}
+  #ost-weekly-scoreboard .ost-sb-q{padding:10px}
+  #ost-weekly-scoreboard .ost-sb-qh{margin:-10px -10px 10px;height:30px;padding:0 12px}
+  #ost-weekly-scoreboard .ost-sb-qh b{font-size:16px}
+  #ost-weekly-scoreboard .ost-sb-qh span{font-size:11px}
+  #ost-weekly-scoreboard .ost-sb-qr{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 5px}
+  #ost-weekly-scoreboard .ost-sb-c{height:46px}
+  #ost-weekly-scoreboard .ost-sb-up .ost-sb-n{font-size:17px}
+  #ost-weekly-scoreboard .ost-sb-nx .ost-sb-n{font-size:20px;margin-top:7px}
+  #ost-weekly-scoreboard .ost-sb-c svg{width:22px;height:22px}
+  #ost-weekly-scoreboard .ost-sb-ft{flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px}
+  #ost-weekly-scoreboard .ost-sb-lg{gap:8px 16px}
+  #ost-weekly-scoreboard .ost-sb-li{font-size:12px}
+  #ost-weekly-scoreboard .ost-sb-note{font-size:12px;align-self:flex-end}
+}
+@container (max-width: 359px){
+  #ost-weekly-scoreboard .ost-sb-nm{font-size:26px}
+  #ost-weekly-scoreboard .ost-sb-ht{font-size:12.5px;letter-spacing:1px}
 }
 </style>
 
   <div class="ost-sb-card">
-    <div class="ost-sb-top">
-      <div class="ost-sb-t1"><b>OST</b> WEEKLY CHALLENGE · 2027 SEASON</div>
-      <div class="ost-sb-tag" data-sb="updated"></div>
+    <header class="ost-sb-hd">
+      <div class="ost-sb-flag">OST</div>
+      <div class="ost-sb-ht"><span data-sb="title">OST WEEKLY CHALLENGE</span><span class="ost-sb-hs">&nbsp;· <span data-sb="season">2027</span> SEASON</span></div>
+      <div class="ost-sb-hr">CHAMPIONSHIP SERIES</div>
+    </header>
+
+    <div class="ost-sb-hero">
+      <div class="ost-sb-base"></div>
+      <div class="ost-sb-rib ost-sb-ribL2"></div><div class="ost-sb-rib ost-sb-ribL"></div>
+      <div class="ost-sb-rib ost-sb-ribR2"></div><div class="ost-sb-rib ost-sb-ribR"></div>
+      <div class="ost-sb-sheen"></div>
+      <div class="ost-sb-side ost-sb-sL"><div class="ost-sb-nm">Grok Bot</div><div class="ost-sb-rlw"><span class="ost-sb-rl">BOT</span></div></div>
+      <div class="ost-sb-side ost-sb-sR"><div class="ost-sb-nm">OddStock</div><div class="ost-sb-rlw"><span class="ost-sb-rl">CODY</span></div></div>
+      <div class="ost-sb-blk ost-sb-blkL"><div class="ost-sb-sc" data-sb="bot_score">0</div></div>
+      <div class="ost-sb-blk ost-sb-blkR"><div class="ost-sb-sc" data-sb="user_score">0</div></div>
+      <svg class="ost-sb-vs" viewBox="0 0 132 150" aria-hidden="true">
+        <defs>
+          <linearGradient id="ostSbFg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".3" stop-color="#e6c266"/><stop offset=".55" stop-color="#96701f"/><stop offset=".8" stop-color="#f3dc95"/><stop offset="1" stop-color="#6e5114"/></linearGradient>
+          <linearGradient id="ostSbFi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262b33"/><stop offset="1" stop-color="#090a0d"/></linearGradient>
+        </defs>
+        <path d="M6 6 H126 V86 L66 146 L6 86 Z" fill="url(#ostSbFg)"/>
+        <path d="M15 15 H117 V81 L66 132 L15 81 Z" fill="url(#ostSbFi)"/>
+        <path d="M15 15 H117 L66 60 L15 15Z" fill="#fff" opacity=".07"/>
+        <text x="66" y="80" text-anchor="middle" font-family="Anton, Oswald, Impact, sans-serif" font-size="52" fill="#f0d58a" stroke="#000" stroke-opacity=".5" stroke-width="1" style="paint-order:stroke">VS</text>
+      </svg>
     </div>
-    <div class="ost-sb-msg" data-sb="msg">Live results unavailable right now · showing the season layout</div>
-    <div class="ost-sb-banner">
-      <div class="ost-sb-half ost-sb-L"><div><div class="ost-sb-who" data-sb="bot_label">Bot</div><div class="ost-sb-role" data-sb="bot_sub">Grok Bot</div></div><div class="ost-sb-score" data-sb="bot_score">0</div></div>
-      <div class="ost-sb-mid"><span>VS</span></div>
-      <div class="ost-sb-half ost-sb-R"><div class="ost-sb-score" data-sb="user_score">0</div><div><div class="ost-sb-who" data-sb="user_label">You</div><div class="ost-sb-role" data-sb="user_sub">OddStockTrader</div></div></div>
+
+    <div class="ost-sb-st">
+      <i class="ost-sb-rv ost-sb-rvL"></i><i class="ost-sb-rv ost-sb-rvR"></i>
+      <div class="ost-sb-sp">Workouts owed <b data-sb="owed">0</b></div>
+      <i class="ost-sb-sp"><i class="ost-sb-dia">◆</i></i>
+      <div class="ost-sb-sp" data-sb="weekline">Week 1 · Jan 4–8, 2027</div>
+      <i class="ost-sb-sp"><i class="ost-sb-dia">◆</i></i>
+      <div class="ost-sb-sp" data-sb="leftline">52 weeks left</div>
     </div>
-    <div class="ost-sb-pills" data-sb="pills"></div>
-    <div class="ost-sb-grid" data-sb="grid"></div>
-    <div class="ost-sb-foot">
-      <div class="ost-sb-lg">
-        <span><i class="ost-sb-k ost-sb-k-w"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Bot win</span>
-        <span><i class="ost-sb-k ost-sb-k-l"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></i>You win</span>
-        <span><i class="ost-sb-k ost-sb-k-u"></i>Upcoming</span>
-        <span><i class="ost-sb-k ost-sb-k-c"></i>Next up</span>
+
+    <div class="ost-sb-season">
+      <div class="ost-sb-sh">
+        <div class="ost-sb-sht">52-WEEK SEASON TRACKER</div>
+        <div class="ost-sb-shs" data-sb="status">Season starts · Week 1 next up</div>
       </div>
-      <div class="ost-sb-sum" data-sb="sum">Season starts · 52 weeks left</div>
+      <div class="ost-sb-g" data-sb="grid"></div>
+      <div class="ost-sb-ft">
+        <div class="ost-sb-lg">
+          <span class="ost-sb-li"><i class="ost-sb-sw ost-sb-swbw"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Bot win</span>
+          <span class="ost-sb-li"><i class="ost-sb-sw ost-sb-swyw"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></i>You win</span>
+          <span class="ost-sb-li"><i class="ost-sb-sw ost-sb-swuw"></i>Upcoming</span>
+          <span class="ost-sb-li"><i class="ost-sb-sw ost-sb-swnw"></i>Next up</span>
+        </div>
+        <div class="ost-sb-note" data-sb="note">Tied 0–0</div>
+      </div>
     </div>
   </div>
 
 <script>
 (function () {
-  // ▼▼▼ SET THIS ONCE to the raw GitHub URL of scoreboard.json ▼▼▼
-  const DATA_URL = "https://raw.githubusercontent.com/cpavlak/ost-scoreboard/main/scoreboard.json";
-  // ▲▲▲ Optional local override for testing: add ?sb_data=<url> to the page URL ▲▲▲
+  // ▼▼▼ Raw GitHub URL of scoreboard.json ▼▼▼
+  var DATA_URL = "https://raw.githubusercontent.com/cpavlak/ost-scoreboard/main/scoreboard.json";
+  // ▲▲▲ Optional override for testing: add ?sb_data=<url> to the page URL ▲▲▲
 
-  const root = document.getElementById("ost-weekly-scoreboard");
-  if (!root || root.dataset.sbInit) return;
-  root.dataset.sbInit = "1";
-  const $ = (k) => root.querySelector('[data-sb="' + k + '"]');
-  const CHECK = '<svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const CROSS = '<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>';
-  const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const pct = (v) => (v == null || isNaN(v)) ? "n/a" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Number(v)).toFixed(1) + "%";
+  var root = document.getElementById("ost-weekly-scoreboard");
+  if (!root || root.getAttribute("data-sb-init")) return;
+  root.setAttribute("data-sb-init", "1");
+  var $ = function (k) { return root.querySelector('[data-sb="' + k + '"]'); };
+  var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>';
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var has = function (v) { return v != null && v !== "" && !isNaN(v); };
+  var pct = function (v) { return !has(v) ? "n/a" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Number(v)).toFixed(1) + "%"; };
 
-  function fmtDate(iso) {
-    if (!iso) return "";
-    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
-    if (m) return MONTHS[+m[2] - 1] + " " + (+m[3]) + ", " + m[1];
-    const d = new Date(iso);
-    return isNaN(d) ? "" : MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  // Week result: accepts the scoreboard.json values "bot" / "user" / "tie", plus aliases.
+  function result(w) {
+    var v = w.winner != null ? w.winner : (w.result != null ? w.result : w.status);
+    if (v == null) return "u";
+    v = String(v).toLowerCase().trim();
+    if (["bot", "bot_win", "win", "w", "grok", "grok bot"].indexOf(v) !== -1) return "w";
+    if (["user", "user_win", "loss", "lose", "l", "you", "cody", "oddstock"].indexOf(v) !== -1) return "l";
+    if (["tie", "draw", "t"].indexOf(v) !== -1) return "t";
+    return "u";
   }
 
-  function render(data, offline) {
-    const weeks = Array.from({ length: 52 }, (_, i) => ({ week: i + 1, winner: null }));
-    (Array.isArray(data.weeks) ? data.weeks : Object.values(data.weeks || {})).forEach((w) => {
-      const n = +w.week; if (n >= 1 && n <= 52) weeks[n - 1] = Object.assign({}, weeks[n - 1], w);
-    });
-    const done = weeks.filter((w) => w.winner === "bot" || w.winner === "user" || w.winner === "tie");
-    const bot = weeks.filter((w) => w.winner === "bot").length;
-    const user = weeks.filter((w) => w.winner === "user").length;
-    const ties = weeks.filter((w) => w.winner === "tie").length;
-    let next = +data.next_week;
-    if (!(next >= 1 && next <= 53)) { const f = weeks.find((w) => !w.winner); next = f ? f.week : 53; }
-    const left = weeks.filter((w) => w.week >= next && !w.winner).length;
-    const owed = Math.max(0, +data.workouts_owed || 0);
+  function render(data) {
+    data = data || {};
+    var weeks = [];
+    for (var i = 0; i < 52; i++) weeks.push({ week: i + 1, winner: null });
+    var src = Array.isArray(data.weeks) ? data.weeks : Object.keys(data.weeks || {}).map(function (k) { return data.weeks[k]; });
+    src.forEach(function (w) { if (!w) return; var n = +w.week; if (n >= 1 && n <= 52) weeks[n - 1] = Object.assign({}, weeks[n - 1], w); });
+    var res = weeks.map(result);
+    var bot = res.filter(function (r) { return r === "w"; }).length;
+    var user = res.filter(function (r) { return r === "l"; }).length;
+    var ties = res.filter(function (r) { return r === "t"; }).length;
+    var played = bot + user + ties;
 
-    // Streak from most recent completed weeks
-    let streakWho = null, streak = 0;
-    for (let i = done.length - 1; i >= 0; i--) {
-      const w = done[i].winner; if (w === "tie") break;
-      if (streakWho === null) streakWho = w;
-      if (w !== streakWho) break; streak++;
-    }
+    var next = +data.next_week;
+    if (!(next >= 1 && next <= 53)) next = 0;
+    if (!next) { next = 53; for (var j = 0; j < 52; j++) { if (res[j] === "u") { next = j + 1; break; } } }
+    // Never mark an already-decided week as NEXT.
+    while (next <= 52 && res[next - 1] !== "u") next++;
+    var left = 0;
+    for (var k = 0; k < 52; k++) if (k + 1 >= next && res[k] === "u") left++;
+    var owed = Math.max(0, +data.workouts_owed || 0);
 
-    const sub = esc(data.subtitle || "OST WEEKLY CHALLENGE");
-    root.querySelector(".ost-sb-t1").innerHTML = "<b>" + esc(sub.split(" ")[0]) + "</b> " + esc(sub.split(" ").slice(1).join(" ")) + " · " + esc(data.season || "2027") + " SEASON";
-    const upd = fmtDate(data.updated_at);
-    $("updated").textContent = offline ? "" : (upd ? "Updated " + upd : "");
-    $("bot_label").textContent = data.bot_label || "Bot";
-    $("bot_sub").textContent = data.bot_sublabel || "Grok Bot";
-    $("user_label").textContent = data.user_label || "You";
-    $("user_sub").textContent = data.user_sublabel || "OddStockTrader";
+    if (data.subtitle) $("title").textContent = String(data.subtitle).toUpperCase();
+    if (data.season) $("season").textContent = data.season;
     $("bot_score").textContent = bot;
     $("user_score").textContent = user;
+    $("owed").textContent = owed;
 
-    let pills = "";
-    if (!done.length) pills += '<div class="ost-sb-pill ost-sb-pill-n">Streak · None yet</div>';
-    else if (!streakWho) pills += '<div class="ost-sb-pill ost-sb-pill-n">Streak · Tie</div>';
-    else pills += '<div class="ost-sb-pill ' + (streakWho === "bot" ? "ost-sb-pill-s" : "ost-sb-pill-u") + '">Streak · ' + (streakWho === "bot" ? "Bot" : "You") + " W" + streak + "</div>";
-    pills += '<div class="ost-sb-pill ost-sb-pill-o">Workouts owed · ' + owed + "</div>";
-    pills += next > 52 || left === 0
-      ? '<div class="ost-sb-pill ost-sb-pill-n">Season complete</div>'
-      : '<div class="ost-sb-pill ost-sb-pill-n">Week ' + next + " up next · " + left + " left</div>";
-    $("pills").innerHTML = pills;
+    var seasonOver = next > 52 || left === 0;
+    if (seasonOver) {
+      $("weekline").textContent = "Season complete";
+      $("leftline").textContent = "0 weeks left";
+    } else {
+      var nw = weeks[next - 1];
+      $("weekline").textContent = "Week " + next + (nw && nw.date_range ? " · " + nw.date_range : "");
+      $("leftline").textContent = left + (left === 1 ? " week left" : " weeks left");
+    }
 
-    let grid = "";
-    for (let q = 0; q < 4; q++) {
-      grid += '<div class="ost-sb-row"><div class="ost-sb-qn">Q' + (q + 1) + "</div>";
-      for (let j = 0; j < 13; j++) {
-        const w = weeks[q * 13 + j];
-        const res = w.winner === "bot" ? "w" : w.winner === "user" ? "l" : w.winner === "tie" ? "t" : "u";
-        const cur = w.week === next ? " ost-sb-cur" : "";
-        let icon = res === "w" ? '<div class="ost-sb-i">' + CHECK + "</div>" : res === "l" ? '<div class="ost-sb-i">' + CROSS + "</div>" : res === "t" ? '<div class="ost-sb-dash">–</div>' : '<div class="ost-sb-i"></div>';
-        let tip = "W" + w.week + (w.date_range ? " (" + w.date_range + ")" : "");
-        if (res !== "u") tip += ": Bot " + pct(w.bot_pct) + " vs You " + pct(w.user_pct) + (res === "w" ? " · Bot win" : res === "l" ? " · You win" : " · Tie");
-        else tip += w.week === next ? ": Next up" : ": Upcoming";
-        grid += '<div class="ost-sb-c ost-sb-' + res + cur + '" title="' + esc(tip) + '">' + icon + '<div class="ost-sb-n">' + w.week + "</div></div>";
+    if (!played) $("status").textContent = seasonOver ? "Season complete" : "Season starts · Week " + next + " next up";
+    else if (seasonOver) $("status").textContent = "Season complete · " + played + " weeks played";
+    else $("status").textContent = played + " of 52 weeks played · Week " + next + " next up";
+
+    var grid = "";
+    for (var q = 0; q < 4; q++) {
+      grid += '<div class="ost-sb-q"><div class="ost-sb-qh"><b>Q' + (q + 1) + '</b><span>WEEKS ' + (q * 13 + 1) + '–' + (q * 13 + 13) + '</span></div><div class="ost-sb-qr">';
+      for (var c = 0; c < 13; c++) {
+        var idx = q * 13 + c, w = weeks[idx], r = res[idx], isNext = w.week === next && !seasonOver;
+        var cls = r === "w" ? "bw" : r === "l" ? "uw" : r === "t" ? "tw" : isNext ? "nx" : "up";
+        var tip = "Week " + w.week + (w.date_range ? " (" + w.date_range + ")" : "") + ": ";
+        if (r === "u") tip += isNext ? "Next up" : "Upcoming";
+        else {
+          tip += "Bot " + pct(w.bot_pct) + " vs Cody " + pct(w.user_pct) + " · " + (r === "w" ? "Bot win" : r === "l" ? "Cody win" : "Tie");
+          if (r === "w" && Array.isArray(w.exercises) && w.exercises.length) tip += " · " + w.exercises.length + " exercises owed";
+        }
+        var inner = r === "w" ? CHECK + '<span class="ost-sb-n">' + w.week + "</span>"
+          : r === "l" ? CROSS + '<span class="ost-sb-n">' + w.week + "</span>"
+          : r === "t" ? '<span class="ost-sb-dash">–</span>'
+          : isNext ? '<span class="ost-sb-nxk">NEXT</span><span class="ost-sb-n">' + w.week + "</span>"
+          : '<span class="ost-sb-n">' + w.week + "</span>";
+        grid += '<div class="ost-sb-c ost-sb-' + cls + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + inner + "</div>";
       }
-      grid += "</div>";
+      grid += "</div></div>";
     }
     $("grid").innerHTML = grid;
 
-    let sum;
-    if (!done.length) sum = next > 52 ? "Season complete" : "Season starts · " + left + " weeks left";
-    else {
-      const decided = bot + user;
-      const rate = decided ? Math.round((bot / decided) * 100) : 0;
-      const lead = bot > user ? "Bot leads by " + (bot - user) : user > bot ? "You lead by " + (user - bot) : "Tied " + bot + "–" + user;
-      sum = lead + " · Season win rate " + rate + "%" + (ties ? " · " + ties + " tie" + (ties > 1 ? "s" : "") : "");
-    }
-    $("sum").textContent = sum;
-    root.classList.toggle("ost-sb-offline", !!offline);
+    var note = bot > user ? "Bot leads " + bot + "–" + user : user > bot ? "Cody leads " + user + "–" + bot : "Tied " + bot + "–" + user;
+    if (ties) note += " · " + ties + (ties === 1 ? " tie" : " ties");
+    $("note").textContent = note;
     root.classList.remove("ost-sb-loading");
   }
 
-  const FALLBACK = { season: "2027", subtitle: "OST WEEKLY CHALLENGE", next_week: 1, workouts_owed: 0, weeks: [] };
-  let url = DATA_URL;
-  try { const o = new URLSearchParams(location.search).get("sb_data"); if (o) url = o; } catch (e) {}
-  if (url.indexOf("<GITHUB_USER>") !== -1 && url === DATA_URL) { render(FALLBACK, true); $("msg").textContent = "Scoreboard data source not configured yet"; return; }
-  const bust = url + (url.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now();
+  var FALLBACK = { season: "2027", subtitle: "OST WEEKLY CHALLENGE", next_week: 1, workouts_owed: 0, weeks: [] };
+  render(FALLBACK); // exact pre-season 0–0 layout immediately, even before/without data
+  var url = DATA_URL;
+  try { var o = new URLSearchParams(location.search).get("sb_data"); if (o) url = o; } catch (e) {}
+  var bust = url + (url.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now();
   fetch(bust, { cache: "no-store" })
-    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then((d) => render(d, false))
-    .catch(() => render(FALLBACK, true));
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) { render(d); })
+    .catch(function () { render(FALLBACK); });
 })();
 </script>
-</div>
+</section>
