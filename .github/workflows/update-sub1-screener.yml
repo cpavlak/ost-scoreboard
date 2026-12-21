@@ -1,0 +1,34 @@
+name: Update Sub-$1 Screener
+
+on:
+  schedule:
+    - cron: '0 23 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Refresh sub1-screener.json
+        run: python3 scripts/update_sub1_screener.py --refresh --out-dir . --json-only
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet sub1-screener.json; then
+            echo "sub1-screener.json unchanged; skipping commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sub1-screener.json
+          git commit -m "Update sub1-screener.json (automated nightly refresh)"
+          git push
