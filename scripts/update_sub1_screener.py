@@ -48,7 +48,7 @@ PRICE_MIN, PRICE_MAX, YTD_MAX = 0.10, 1.00, -60.0
 UA = {"User-Agent": "Mozilla/5.0"}
 
 CSV_FIELDS = ["Rank", "Ticker", "Company Name", "Exchange", "Security Type", "Price ($)",
-              "YTD Change (%)", "Market Cap ($)", "Avg Volume 30d", "Avg Volume 10d", "Sector",
+              "YTD Change (%)", "Day Change (%)", "Week Change (%)", "Market Cap ($)", "Avg Volume 30d", "Avg Volume 10d", "Sector",
               "YTD Basis", "Independent Check YTD (%)", "Independent Check Source", "In Top 100"]
 
 EXCH_LABEL = {"NASDAQ": "NASDAQ", "NYSE": "NYSE", "AMEX": "NYSE American", "NYSE American": "NYSE American"}
@@ -140,6 +140,23 @@ def yahoo_bars(t, start, end):
     return out
 
 
+def day_week_changes(bars):
+    """(day %, week %) from split-adjusted daily bars already fetched for this ticker.
+
+    day  = last close vs the prior trading day's close
+    week = last close vs the close 5 trading days earlier (6th bar from the end)
+    Uses one bar per session date; returns None when history is too short.
+    """
+    by_date = {}
+    for d, c, _v in bars:
+        if c:
+            by_date[d] = c
+    closes = [by_date[d] for d in sorted(by_date)]
+    day = round((closes[-1] / closes[-2] - 1) * 100, 2) if len(closes) >= 2 else None
+    week = round((closes[-1] / closes[-6] - 1) * 100, 2) if len(closes) >= 6 else None
+    return day, week
+
+
 def check_one(t, as_of, year):
     start = dt.date(year - 1, 12, 15)
     end = as_of + dt.timedelta(days=1)
@@ -172,6 +189,7 @@ def check_one(t, as_of, year):
             res["src"] = src + " since first %d trade" % year
         v = [b[2] for b in post[-30:]]
         res["avgvol30"] = sum(v) / len(v) if v else None
+        res["day"], res["week"] = day_week_changes(bars)
         if pending is not None and pending[1] and res["last_date"] < max(b[0] for b in pending[1]):
             break
         return res
@@ -190,6 +208,7 @@ def check_one(t, as_of, year):
                 res["src"] = src + " since first %d trade" % year
             v = [b[2] for b in post[-30:]]
             res["avgvol30"] = sum(v) / len(v) if v else None
+            res["day"], res["week"] = day_week_changes(bars)
             return res
     return None
 
@@ -232,6 +251,8 @@ def refresh():
             "Ticker": t, "Company Name": r["description"], "Exchange": EXCH_LABEL.get(r["exchange"], r["exchange"]),
             "Security Type": "ADR" if r["type"] == "dr" else "Common stock",
             "Price ($)": round(price, 4), "YTD Change (%)": round(c["ytd"], 2),
+            "Day Change (%)": "" if c.get("day") is None else c["day"],
+            "Week Change (%)": "" if c.get("week") is None else c["week"],
             "Market Cap ($)": round(r["market_cap_basic"]) if r["market_cap_basic"] else "",
             "Avg Volume 30d": round(r["average_volume_30d_calc"] or c["avgvol30"] or 0),
             "Avg Volume 10d": round(r["average_volume_10d_calc"]) if r["average_volume_10d_calc"] else "",
@@ -293,6 +314,8 @@ def build_payload(rows, as_of, source_note):
             "rank": int(r["Rank"]), "ticker": r["Ticker"], "name": r["Company Name"],
             "exchange": r["Exchange"], "type": r["Security Type"],
             "price": num(r["Price ($)"]), "ytd": num(r["YTD Change (%)"]),
+            "day": None if num(r.get("Day Change (%)")) is None else round(num(r.get("Day Change (%)")), 2),
+            "week": None if num(r.get("Week Change (%)")) is None else round(num(r.get("Week Change (%)")), 2),
             "mcap": num(r["Market Cap ($)"]), "avgvol30": num(r["Avg Volume 30d"]),
             "sector": r["Sector"], "new2026": "2026 listing" in (r.get("YTD Basis") or ""),
         }
