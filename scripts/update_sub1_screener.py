@@ -41,6 +41,10 @@ from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from nyse_calendar import last_completed_session
+
 PHX = ZoneInfo("America/Phoenix")
 NY = ZoneInfo("America/New_York")
 TOP_N = 100
@@ -95,17 +99,6 @@ def tv_scan():
     }
     d = http_json("https://scanner.tradingview.com/america/scan", json.dumps(body).encode())
     return [dict(zip(TV_COLS, x["d"])) for x in d.get("data", [])]
-
-
-def last_completed_session(now_utc=None):
-    """Date (NY) of the most recent weekday session whose 4 PM ET close has passed."""
-    now = (now_utc or dt.datetime.now(dt.timezone.utc)).astimezone(NY)
-    d = now.date()
-    if now.hour < 16 or d.weekday() >= 5:
-        d -= dt.timedelta(days=1)
-    while d.weekday() >= 5:
-        d -= dt.timedelta(days=1)
-    return d
 
 
 def cnbc_bars(t, start, end):

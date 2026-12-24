@@ -2,7 +2,11 @@ name: Update Sub-$1 Screener
 
 on:
   schedule:
-    # 4:15 PM America/New_York, 15 minutes after the 4:00 PM ET NYSE close.
+    # 1:15 PM America/New_York, 15 minutes after NYSE 1:00 PM ET early closes
+    # (July 3 when it is a weekday session, day after Thanksgiving, Dec 24 when it is a session).
+    - cron: '15 13 * * 1-5'
+      timezone: "America/New_York"
+    # 4:15 PM America/New_York, 15 minutes after the regular 4:00 PM ET NYSE close.
     # GitHub maps this to 20:15 UTC during EDT and 21:15 UTC during EST.
     # Minute 15 avoids the start-of-hour Actions queue that delayed the old 23:00 UTC run.
     - cron: '15 16 * * 1-5'
@@ -22,10 +26,19 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Skip holidays and the unused close slot
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: python3 scripts/nyse_refresh_gate.py
+
       - name: Refresh sub1-screener.json
+        if: steps.gate.outputs.run == 'true'
         run: python3 scripts/update_sub1_screener.py --refresh --out-dir . --json-only
 
       - name: Commit if changed
+        if: steps.gate.outputs.run == 'true'
         run: |
           if git diff --quiet sub1-screener.json; then
             echo "sub1-screener.json unchanged; skipping commit"
