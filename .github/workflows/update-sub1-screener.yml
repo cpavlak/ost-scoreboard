@@ -2,7 +2,11 @@ name: Update Sub-$1 Screener
 
 on:
   schedule:
-    - cron: '0 23 * * 1-5'
+    # 4:15 PM America/New_York, 15 minutes after the 4:00 PM ET NYSE close.
+    # GitHub maps this to 20:15 UTC during EDT and 21:15 UTC during EST.
+    # Minute 15 avoids the start-of-hour Actions queue that delayed the old 23:00 UTC run.
+    - cron: '15 16 * * 1-5'
+      timezone: "America/New_York"
   workflow_dispatch:
 
 permissions:
